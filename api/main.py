@@ -14,6 +14,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, field_validator
 
+from src.agente.llm import obtener_cliente
+from src.agente.motor import BITACORA, ejecutar
 from src.nlp.preprocesamiento import pasos
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -77,6 +79,10 @@ class EntradaPreprocesar(EntradaTexto):
     modo: str | None = Field(None, pattern="^(stem|lemma)$", description="Por defecto, el del modelo en producción")
 
 
+class EntradaAgente(EntradaTexto):
+    simular_fallo: bool = Field(False, description="Si es verdadero, la herramienta predecir falla a propósito")
+
+
 @app.exception_handler(RequestValidationError)
 async def errores_validacion(_: Request, exc: RequestValidationError):
     mensajes = []
@@ -128,6 +134,16 @@ def predecir(entrada: EntradaPrediccion):
         "siglas_base": sugeridos["siglas"].iloc[0].split(",") if base == "asignatura" else [],
         "nota_reactivos": NOTAS_REACTIVOS[base],
     }
+
+
+@app.post("/agente")
+def consultar_agente(entrada: EntradaAgente):
+    def herramienta(texto: str):
+        if entrada.simular_fallo:
+            raise RuntimeError("servicio de predicción no disponible")
+        return predecir(EntradaPrediccion(texto=texto, top_k=3))
+
+    return ejecutar(entrada.texto, cliente=obtener_cliente(), herramienta=herramienta, bitacora=BITACORA)
 
 
 @app.post("/preprocesar")

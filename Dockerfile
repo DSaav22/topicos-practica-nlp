@@ -14,7 +14,9 @@ COPY api/ api/
 COPY models/pipeline.joblib models/metricas.json models/
 COPY data/processed/catalogo.csv data/processed/reactivos_por_practica.csv data/processed/
 
-RUN useradd --create-home --uid 10001 modelo
+RUN useradd --create-home --uid 10001 modelo \
+    && mkdir -p /app/logs \
+    && chown modelo /app/logs
 USER modelo
 
 EXPOSE 8000

@@ -4,11 +4,13 @@ import Prediccion from './componentes/Prediccion'
 import Preprocesamiento from './componentes/Preprocesamiento'
 import Metricas from './componentes/Metricas'
 import Lote from './componentes/Lote'
+import Agente from './componentes/Agente'
 
 const VISTAS = [
   { id: 'prediccion', nombre: 'Predicción' },
   { id: 'lote', nombre: 'Archivo con varios' },
   { id: 'metricas', nombre: 'Métricas' },
+  { id: 'agente', nombre: 'Agente' },
 ]
 
 export default function App() {
@@ -103,6 +105,7 @@ export default function App() {
       )}
       {vista === 'lote' && <Lote />}
       {vista === 'metricas' && <Metricas />}
+      {vista === 'agente' && <Agente />}
     </div>
   )
 }

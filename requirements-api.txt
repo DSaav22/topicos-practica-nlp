@@ -10,3 +10,4 @@ es_core_news_sm @ https://github.com/explosion/spacy-models/releases/download/es
 fastapi==0.162.0
 pydantic==2.14.2
 uvicorn==0.54.0
+httpx==0.28.1

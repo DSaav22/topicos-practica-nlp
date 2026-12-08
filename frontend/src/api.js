@@ -19,4 +19,6 @@ export const api = {
     pedir('/predecir', { method: 'POST', body: JSON.stringify({ texto, top_k: topK }) }),
   preprocesar: (texto, modo) =>
     pedir('/preprocesar', { method: 'POST', body: JSON.stringify({ texto, modo }) }),
+  agente: (texto, simularFallo = false) =>
+    pedir('/agente', { method: 'POST', body: JSON.stringify({ texto, simular_fallo: simularFallo }) }),
 }

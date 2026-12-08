@@ -76,6 +76,37 @@ python -m src.models.entrenar --desde-crudos
 pytest -q
 ```
 
+## Agente (parcial final)
+
+El mismo servicio expone `POST /agente`. Un modelo de lenguaje elige la ruta y, cuando corresponde, llama a `predecir` como herramienta. La práctica y los reactivos de la respuesta son los que devuelve ese clasificador. La pantalla tiene una pestaña **Agente**.
+
+Rutas: clasificar y responder, pedir confirmación si el clasificador lo marca, pedir el título, rechazar lo que no es una práctica del laboratorio, y avisar si `predecir` falla. Cada respuesta incluye el registro (decisiones, herramienta, errores) y se agrega una línea en `logs/agente.jsonl`.
+
+Hace falta un modelo de lenguaje con API de chat compatible con OpenAI. Por defecto se usa Ollama en esta máquina, sin clave:
+
+```bash
+# Instalar Ollama desde https://ollama.com y luego:
+ollama pull llama3.2
+```
+
+La API y el frontend se levantan como en la sección anterior. Variables, si el modelo no es el de por defecto:
+
+```bash
+# PowerShell
+$env:AGENTE_LLM_BASE_URL = "http://127.0.0.1:11434/v1"   # o https://api.groq.com/openai/v1
+$env:AGENTE_LLM_MODELO = "llama3.2"
+$env:AGENTE_LLM_API_KEY = ""                             # obligatoria solo si el servicio la pide
+```
+
+```bash
+curl -X POST http://localhost:8000/agente -H "Content-Type: application/json" \
+     -d "{\"texto\": \"LAB 4 cromatografia\"}"
+```
+
+Para la evidencia de servicio caído, la pantalla tiene la casilla «Simular caída del servicio de predicción», que envía `simular_fallo: true`. Esa llamada no inventa una práctica.
+
+Versión de partida de este agente: la etiqueta `entrega-final`, más el commit de la imagen Docker que está encima de esa etiqueta. El entrenamiento del clasificador no cambia. Informe: [`docs/informe-agente.md`](docs/informe-agente.md).
+
 ## Ejemplo de la API
 
 ```bash
@@ -125,9 +156,11 @@ src/
   data/         extracción y etiquetado
   nlp/          pipeline de preprocesamiento
   models/       construcción del pipeline y entrenamiento
+  agente/       enrutador y cliente del modelo de lenguaje
 api/            FastAPI
 frontend/       React + Vite
 tests/          pytest
-docs/           informe, diapositivas y capturas
+docs/           informe del primer parcial, informe del agente, diapositivas y capturas
+logs/           bitácora del agente (no se versiona)
 models/         pipeline.joblib, metricas.json, experimentos.csv
 ```

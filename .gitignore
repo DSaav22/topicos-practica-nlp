@@ -2,6 +2,7 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+logs/
 .ipynb_checkpoints/
 
 # Planillas originales: tienen nombres de docentes, auxiliares y estudiantes.

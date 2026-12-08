@@ -54,6 +54,7 @@ h3 { font-size: 0.95rem; margin-top: 1.2rem; }
   border: 1px solid var(--borde); background: var(--azul-claro); color: var(--azul);
   border-radius: 999px; padding: 0.25rem 0.7rem; font-size: 0.8rem; cursor: pointer;
 }
+.chip:disabled { opacity: 0.5; cursor: default; }
 
 .practica { font-size: 1.3rem; font-weight: 600; margin: 0.2rem 0 0.6rem; }
 .prob { margin: 0.3rem 0 0; color: var(--gris); }
@@ -89,3 +90,14 @@ code { display: block; background: var(--fondo); padding: 0.4rem 0.6rem; border-
 
 .nota { color: var(--gris); font-size: 0.85rem; }
 .error { color: var(--rojo); }
+textarea.pedido {
+  width: 100%; min-height: 5.5rem; padding: 0.7rem 0.9rem; border: 1px solid var(--borde);
+  border-radius: 8px; font: inherit; resize: vertical;
+}
+.chequeo { display: flex; align-items: center; gap: 0.45rem; margin-top: 0.8rem; font-size: 0.9rem; }
+.insignia {
+  display: inline-block; font-size: 0.8rem; font-weight: 600; padding: 0.2rem 0.65rem;
+  border-radius: 999px; background: var(--azul-claro); color: var(--azul);
+}
+.insignia.mal { background: #fbe9e7; color: var(--rojo); }
+.insignia.aviso { background: #fff4d6; color: var(--ambar); }
